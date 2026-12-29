@@ -4,17 +4,17 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { StageMedia } from '../../data/stageMedia';
 
-/** Loads the chosen image OR video and paints it onto the 3D cinema screen. */
-function useStageTexture(media: StageMedia, fallbackUrl: string) {
+type StageProps = { media: StageMedia; onError: () => void };
+
+function useStageTexture({ media, onError }: StageProps) {
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
 
   useEffect(() => {
     let mounted = true;
-    let video: HTMLVideoElement | null = null;
-    let activeTexture: THREE.Texture | null = null;
-    let loader: THREE.TextureLoader | null = null;
+    let activeTexture: THREE.Texture | undefined;
+    let video: HTMLVideoElement | undefined;
 
-    const apply = (tex: THREE.Texture) => {
+    function apply(tex: THREE.Texture) {
       if (!mounted) {
         tex.dispose();
         return;
@@ -23,106 +23,76 @@ function useStageTexture(media: StageMedia, fallbackUrl: string) {
       tex.anisotropy = 4;
       activeTexture = tex;
       setTexture(tex);
-    };
-
-    if (media.type === 'video') {
-      video = document.createElement('video');
-      video.src = media.src;
-      video.crossOrigin = 'anonymous';
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.autoplay = true;
-
-      const videoTexture = new THREE.VideoTexture(video);
-      videoTexture.colorSpace = THREE.SRGBColorSpace;
-      activeTexture = videoTexture;
-      video.addEventListener('loadeddata', () => {
-        if (mounted) setTexture(videoTexture);
-      }, { once: true });
-      void video.play().catch(() => {
-        // Autoplay can be blocked by the browser; the frame still shows the first video frame.
-      });
-
-      const onVideoError = () => {
-        if (!mounted) return;
-        loader = new THREE.TextureLoader();
-        loader.load(fallbackUrl, apply, undefined, () => { if (mounted) setTexture(null); });
-      };
-      video.addEventListener('error', onVideoError);
-
-      return () => {
-        mounted = false;
-        video?.removeEventListener('error', onVideoError);
-        video?.pause();
-        video?.removeAttribute('src');
-        video?.load();
-        activeTexture?.dispose();
-      };
     }
 
-    loader = new THREE.TextureLoader();
-    loader.load(
-      media.src,
-      apply,
-      undefined,
-      () => {
-        if (!mounted) return;
-        if (fallbackUrl && fallbackUrl !== media.src) {
-          loader!.load(fallbackUrl, apply, undefined, () => { if (mounted) setTexture(null); });
-        } else {
-          setTexture(null);
-        }
-      },
-    );
+    function fail() {
+      if (mounted) onError();
+    }
+
+    if (media.type === 'video') {
+      const element = document.createElement('video');
+      video = element;
+      element.muted = true;
+      element.loop = true;
+      element.playsInline = true;
+      element.addEventListener('loadeddata', () => {
+        if (mounted) apply(new THREE.VideoTexture(element));
+      }, { once: true });
+      element.onerror = fail;
+      element.src = media.src;
+      void element.play().catch(() => {
+        // If autoplay is blocked, the first decoded frame is still usable.
+      });
+    } else {
+      new THREE.TextureLoader().load(media.src, apply, undefined, fail);
+    }
 
     return () => {
       mounted = false;
+      if (video) {
+        video.onerror = null;
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
       activeTexture?.dispose();
     };
-  }, [media.src, media.type, fallbackUrl]);
+  }, [media.src, media.type, onError]);
 
   return texture;
 }
 
-function ProjectionScreen({ media, fallbackUrl }: { media: StageMedia; fallbackUrl: string }) {
-  const tex = useStageTexture(media, fallbackUrl);
-  const meshRef = useRef<THREE.Mesh>(null);
+function ProjectionScreen(props: StageProps) {
+  const tex = useStageTexture(props);
   const glowRef = useRef<THREE.Mesh>(null);
+  const image = tex?.image;
+  const aspect = image instanceof HTMLVideoElement ? image.videoWidth / image.videoHeight
+    : image instanceof HTMLImageElement ? image.naturalWidth / image.naturalHeight : 16 / 9;
+  const width = Math.min(6, 3.375 * aspect);
+  const height = width / aspect;
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    if (meshRef.current) {
-      meshRef.current.rotation.y = Math.sin(t * 0.25) * 0.06;
-      meshRef.current.position.y = 1.35 + Math.sin(t * 0.6) * 0.03;
-    }
-    if (glowRef.current) {
-      const mat = glowRef.current.material as THREE.MeshBasicMaterial;
-      mat.opacity = 0.12 + (Math.sin(t * 1.2) * 0.5 + 0.5) * 0.08;
-      glowRef.current.position.y = 1.35 + Math.sin(t * 0.8) * 0.12;
-    }
+  useFrame(({ clock }) => {
+    if (!glowRef.current) return;
+    const t = clock.getElapsedTime();
+    glowRef.current.position.y = 1.35 + Math.sin(t * 0.8) * 1.45;
   });
 
   return (
     <group>
-      {/* back frame */}
       <mesh position={[0, 1.35, -0.12]}>
         <boxGeometry args={[6.4, 3.7, 0.12]} />
-        <meshStandardMaterial color="#f0dcc8" roughness={0.9} metalness={0.1} />
+        <meshStandardMaterial color="#35191a" roughness={0.9} />
       </mesh>
-      {/* projection surface: shows the chosen .jpg/.png/.mp4 */}
-      <mesh ref={meshRef} position={[0, 1.35, 0]}>
-        <planeGeometry args={[6, 3.38, 32, 18]} />
-        {tex ? (
-          <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#fff4e4" emissiveIntensity={0.22} roughness={0.55} metalness={0.05} />
-        ) : (
-          <meshStandardMaterial color="#fff1e2" emissive="#e8a0a8" emissiveIntensity={0.12} />
-        )}
-      </mesh>
-      {/* moving scan/glow */}
-      <mesh ref={glowRef} position={[0, 1.35, 0.04]}>
-        <planeGeometry args={[6.02, 0.25]} />
-        <meshBasicMaterial color="#ffd2d8" transparent opacity={0.16} blending={THREE.AdditiveBlending} />
+      {/* Mount a textured material only after decoding. Keep the screen in front of its frame. */}
+      {tex && (
+        <mesh position={[0, 1.35, 0]}>
+          <planeGeometry args={[width, height]} />
+          <meshBasicMaterial map={tex} toneMapped={false} fog={false} transparent />
+        </mesh>
+      )}
+      <mesh ref={glowRef} position={[0, 1.35, 0.04]} renderOrder={1}>
+        <planeGeometry args={[6, 0.18]} />
+        <meshBasicMaterial color="#ffd2d8" transparent opacity={0.045} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
       {/* side pillars */}
       {[-3.25, 3.25].map((x) => (
@@ -208,16 +178,16 @@ function FloatingMotes() {
   );
 }
 
-export default function StageMappingScene({ media, fallbackUrl }: { media: StageMedia; fallbackUrl: string }) {
+export default function StageMappingScene({ media, onError }: StageProps) {
   return (
-    <Canvas camera={{ position: [0, 1.8, 6.2], fov: 45 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }}>
+    <Canvas camera={{ position: [0, 2.2, 6.6], fov: 45 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }}>
       <color attach="background" args={['#f7ede3']} />
       <fog attach="fog" args={['#f7ede3', 7, 16]} />
       <LightRig />
-      <ProjectionScreen media={media} fallbackUrl={fallbackUrl} />
+      <ProjectionScreen key={media.src} media={media} onError={onError} />
       <StageFloor />
       <FloatingMotes />
-      <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 2.6} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-0.45} maxAzimuthAngle={0.45} />
+      <OrbitControls target={[0, 1.2, 0]} enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 2.6} maxPolarAngle={Math.PI / 2.05} minAzimuthAngle={-0.45} maxAzimuthAngle={0.45} />
     </Canvas>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useWebGL } from '../../utils/webgl';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   STAGE_FALLBACK_IMAGE,
   STAGE_MEDIA,
@@ -18,14 +18,14 @@ const DEFAULT_MEDIA: StageMedia = {
   type: isVideoSrc(STAGE_MEDIA.src) ? 'video' : STAGE_MEDIA.type,
 };
 
-function StaticPreview({ media, label }: { media: StageMedia; label: string }) {
+function StaticPreview({ media, label, onError }: { media: StageMedia; label: string; onError: () => void }) {
   return (
     <div className="stage-fallback">
       <img src={STAGE_FALLBACK_IMAGE} alt="Sân khấu Cải Lương 3D" />
       {media.type === 'video' ? (
-        <video className="stage-fallback-media" src={media.src} poster={STAGE_FALLBACK_IMAGE} autoPlay muted loop playsInline />
+        <video key={media.src} onError={onError} className="stage-fallback-media" src={media.src} poster={STAGE_FALLBACK_IMAGE} autoPlay muted loop playsInline />
       ) : (
-        <img className="stage-fallback-media" src={media.src} alt="Ảnh sân khấu đã chọn" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+        <img className="stage-fallback-media" src={media.src} alt="Ảnh sân khấu đã chọn" onError={onError} />
       )}
       <div className="stage-fallback-label">{label}</div>
     </div>
@@ -36,21 +36,28 @@ export function StageMappingCanvas() {
   const webgl = useWebGL();
   const [enabled, setEnabled] = useState(true);
   const [media, setMedia] = useState<StageMedia>(DEFAULT_MEDIA);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState('');
+  const reportError = useCallback(() => {
+    setError('Trình duyệt không mở được tệp này. Hãy thử ảnh JPG, PNG, WebP hoặc video MP4, WebM.');
+  }, []);
+  const frameRef = useRef<HTMLDivElement>(null);
   const objectUrlRef = useRef<string | null>(null);
 
   useEffect(() => () => {
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
   }, []);
 
-  const onPickFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const pickFile = (file?: File) => {
     if (!file) return;
+    setError('');
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
     const url = URL.createObjectURL(file);
     objectUrlRef.current = url;
     setMedia({ src: url, type: detectStageMediaType(file), label: file.name });
-    e.target.value = '';
+    const frame = frameRef.current;
+    if (frame && frame.getBoundingClientRect().top < 76) {
+      frame.scrollIntoView({ block: 'center' });
+    }
   };
 
   const resetMedia = () => {
@@ -59,29 +66,42 @@ export function StageMappingCanvas() {
       objectUrlRef.current = null;
     }
     setMedia(DEFAULT_MEDIA);
+    setError('');
   };
 
   return (
     <div className="stage-visual">
-      <div className="stage-visual-frame">
-        {webgl && enabled ? (
-          <Suspense fallback={<StaticPreview media={media} label="Đang tải hiệu ứng 3D..." />}>
-            <Scene media={media} fallbackUrl={STAGE_FALLBACK_IMAGE} />
+      <div className="stage-visual-frame" ref={frameRef}>
+        {error ? (
+          <div className="stage-fallback"><img src={STAGE_FALLBACK_IMAGE} alt="Sân khấu" /></div>
+        ) : webgl && enabled ? (
+          <Suspense fallback={<StaticPreview onError={reportError} media={media} label="Đang tải hiệu ứng 3D..." />}>
+            <Scene media={media} onError={reportError} />
           </Suspense>
         ) : (
-          <StaticPreview media={media} label="Chế độ ảnh tĩnh" />
+          <StaticPreview onError={reportError} media={media} label="Chế độ ảnh tĩnh" />
         )}
         <div className="stage-overlay-badge">Demo 3D mapping</div>
       </div>
 
+      {error && <p role="alert" className="form-error">{error}</p>}
       <div className="stage-media-picker">
-        <label className="stage-media-drop">
+        <label
+          className="stage-media-drop"
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault();
+            pickFile(event.dataTransfer.files[0]);
+          }}
+        >
           <input
-            ref={fileRef}
+            aria-label="Chọn ảnh hoặc video sân khấu"
             type="file"
             accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,image/*,video/*"
-            onChange={onPickFile}
-            hidden
+            onChange={(event) => {
+              pickFile(event.currentTarget.files?.[0]);
+              event.currentTarget.value = '';
+            }}
           />
           <span className="stage-media-plus">＋</span>
           <span className="stage-media-copy">
