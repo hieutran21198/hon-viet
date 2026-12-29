@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff6ee"/>
+      <stop offset="35%" stop-color="#fde8d8"/>
+      <stop offset="70%" stop-color="#f9d7cf"/>
+      <stop offset="100%" stop-color="#f6e6d6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#fff2c9" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffd7a8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffd7a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink" cx="75%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#ffbfd0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffbfd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtainL" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#8f1f3f"/>
+      <stop offset="45%" stop-color="#c83b5f"/>
+      <stop offset="70%" stop-color="#b03052"/>
+      <stop offset="100%" stop-color="#d86a7a" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="curtainR" x1="1" x2="0" y1="0" y2="0">
+      <stop offset="0%" stop-color="#8f1f3f"/>
+      <stop offset="45%" stop-color="#c83b5f"/>
+      <stop offset="70%" stop-color="#b03052"/>
+      <stop offset="100%" stop-color="#d86a7a" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6d98a"/>
+      <stop offset="100%" stop-color="#d49a3a"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="130%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="motif" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="60" cy="60" r="28" fill="none" stroke="#d8a05a" stroke-width="1" opacity="0.25"/>
+      <circle cx="60" cy="60" r="10" fill="none" stroke="#d88a7a" stroke-width="1" opacity="0.22"/>
+      <path d="M60 20 C72 42 72 78 60 100 C48 78 48 42 60 20Z" fill="none" stroke="#d8a05a" stroke-width="1" opacity="0.18"/>
+      <path d="M20 60 C42 48 78 48 100 60 C78 72 42 72 20 60Z" fill="none" stroke="#d8a05a" stroke-width="1" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#motif)" opacity="0.55"/>
+  <ellipse cx="800" cy="330" rx="560" ry="260" fill="url(#glow)"/>
+  <ellipse cx="1180" cy="220" rx="360" ry="220" fill="url(#pink)"/>
+  <ellipse cx="420" cy="240" rx="300" ry="200" fill="#ffe6bf" opacity="0.35"/>
+
+  <!-- stage arch -->
+  <path d="M180 860 C180 360 420 140 800 140 C1180 140 1420 360 1420 860" fill="none" stroke="url(#gold)" stroke-width="10" opacity="0.55"/>
+  <path d="M230 860 C230 390 450 190 800 190 C1150 190 1370 390 1370 860" fill="none" stroke="#e6b86a" stroke-width="2" opacity="0.45"/>
+
+  <!-- draped curtains -->
+  <path d="M0 0 L260 0 C330 120 340 260 280 420 C220 590 260 760 320 900 L0 900 Z" fill="url(#curtainL)" opacity="0.92"/>
+  <path d="M80 0 C150 120 170 260 130 420 C90 590 120 760 170 900 L0 900 L0 0 Z" fill="#7a1838" opacity="0.35"/>
+  <path d="M1600 0 L1340 0 C1270 120 1260 260 1320 420 C1380 590 1340 760 1280 900 L1600 900 Z" fill="url(#curtainR)" opacity="0.92"/>
+  <path d="M1520 0 C1450 120 1430 260 1470 420 C1510 590 1480 760 1430 900 L1600 900 L1600 0 Z" fill="#7a1838" opacity="0.35"/>
+
+  <!-- top valance -->
+  <path d="M0 0 L1600 0 L1600 120 C1400 170 1250 110 1100 150 C950 190 850 110 800 130 C750 110 650 190 500 150 C350 110 200 170 0 120 Z" fill="#b83a5d" opacity="0.92"/>
+  <path d="M0 95 C200 150 350 95 500 135 C650 175 750 95 800 115 C850 95 950 175 1100 135 C1250 95 1400 150 1600 95 L1600 140 C1400 190 1250 130 1100 170 C950 210 850 130 800 150 C750 130 650 210 500 170 C350 130 200 190 0 140 Z" fill="url(#gold)" opacity="0.75"/>
+
+  <!-- hanging tassels/lantern glow dots -->
+  <g fill="#f3cf7a" opacity="0.75">
+    <circle cx="300" cy="165" r="5"/><circle cx="500" cy="185" r="5"/><circle cx="700" cy="150" r="5"/><circle cx="800" cy="165" r="6"/>
+    <circle cx="900" cy="150" r="5"/><circle cx="1100" cy="185" r="5"/><circle cx="1300" cy="165" r="5"/>
+  </g>
+
+  <!-- floor glow -->
+  <ellipse cx="800" cy="860" rx="720" ry="120" fill="#f2c8a0" opacity="0.55" filter="url(#soft)"/>
+  <ellipse cx="800" cy="835" rx="420" ry="70" fill="#ffe7bf" opacity="0.7" filter="url(#soft)"/>
+
+  <!-- subtle clouds -->
+  <g fill="#fff7ef" opacity="0.35" filter="url(#soft)">
+    <ellipse cx="350" cy="360" rx="160" ry="50"/>
+    <ellipse cx="1250" cy="360" rx="180" ry="55"/>
+    <ellipse cx="800" cy="470" rx="220" ry="60"/>
+  </g>
+</svg>

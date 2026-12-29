@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#2b160f"/>
+      <stop offset="35%" stop-color="#7a3d22"/>
+      <stop offset="60%" stop-color="#c9783a"/>
+      <stop offset="100%" stop-color="#1a100d"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#ffd88a" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#f0a050" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f0a050" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fogBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2e2c8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f2e2c8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f2e2c8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cloud"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+    <pattern id="scan" x="0" y="0" width="1600" height="6" patternUnits="userSpaceOnUse">
+      <rect width="1600" height="1" fill="#ffffff" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="380" rx="520" ry="320" fill="url(#halo)"/>
+
+  <!-- stylized Yen Tu mountain layers for projection -->
+  <g fill="#3a1f16">
+    <path d="M-20 560 L120 500 L260 540 L430 420 L620 500 L760 360 L900 470 L1040 340 L1180 430 L1340 390 L1500 460 L1620 430 L1620 920 L-20 920 Z" opacity="0.75"/>
+  </g>
+  <g fill="#2a1510">
+    <path d="M-20 640 L160 590 L320 620 L500 500 L680 580 L820 460 L980 560 L1120 470 L1260 540 L1420 500 L1620 560 L1620 920 L-20 920 Z"/>
+  </g>
+  <g fill="#1a0f0c">
+    <path d="M-20 740 L180 700 L360 730 L560 660 L740 700 L920 640 L1100 690 L1280 660 L1460 700 L1620 680 L1620 920 L-20 920 Z"/>
+  </g>
+
+  <!-- temple/pagoda silhouette on peak (Yen Tu reference) -->
+  <g fill="#120b09" opacity="0.95">
+    <path d="M760 365 L800 300 L840 365 Z"/>
+    <rect x="782" y="360" width="36" height="42"/>
+    <path d="M748 390 L800 350 L852 390 Z"/>
+    <path d="M740 415 L800 385 L860 415 Z" opacity="0.8"/>
+  </g>
+
+  <!-- clouds / mist -->
+  <g filter="url(#cloud)" fill="#f6e8d0">
+    <ellipse cx="350" cy="560" rx="260" ry="55" opacity="0.12"/>
+    <ellipse cx="820" cy="520" rx="340" ry="60" opacity="0.14"/>
+    <ellipse cx="1250" cy="590" rx="280" ry="55" opacity="0.10"/>
+    <ellipse cx="800" cy="700" rx="520" ry="70" opacity="0.08"/>
+  </g>
+  <rect x="0" y="450" width="1600" height="180" fill="url(#fogBand)"/>
+
+  <!-- light rays / mapping feel -->
+  <g stroke="#ffd88a" stroke-width="1.2" opacity="0.18" filter="url(#glow)">
+    <line x1="800" y1="120" x2="300" y2="900"/>
+    <line x1="800" y1="120" x2="800" y2="900"/>
+    <line x1="800" y1="120" x2="1300" y2="900"/>
+    <line x1="800" y1="120" x2="550" y2="900"/>
+    <line x1="800" y1="120" x2="1050" y2="900"/>
+  </g>
+
+  <!-- subtle mandala/ring -->
+  <circle cx="800" cy="390" r="160" fill="none" stroke="#ffdca0" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="800" cy="390" r="220" fill="none" stroke="#ffdca0" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- scanlines overlay to feel like projection -->
+  <rect width="1600" height="900" fill="url(#scan)"/>
+  <rect width="1600" height="900" fill="none" stroke="#d7b46a" stroke-opacity="0.18" stroke-width="10"/>
+
+  <text x="800" y="860" font-family="Georgia,serif" font-size="26" fill="#f2d9a6" text-anchor="middle" opacity="0.72" letter-spacing="8">PROJECTION TEXTURE · PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f3f8ff"/>
+      <stop offset="100%" stop-color="#e7f0ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="420" rx="20" fill="url(#bg)"/>
+  <rect x="24" y="24" width="312" height="312" rx="14" fill="#fff" stroke="#bfd3f2"/>
+  <g fill="#0068ff">
+    <rect x="48" y="48" width="72" height="72" rx="6"/><rect x="240" y="48" width="72" height="72" rx="6"/><rect x="48" y="240" width="72" height="72" rx="6"/>
+    <rect x="64" y="64" width="40" height="40" rx="4" fill="#fff"/>
+    <rect x="256" y="64" width="40" height="40" rx="4" fill="#fff"/>
+    <rect x="64" y="256" width="40" height="40" rx="4" fill="#fff"/>
+    <rect x="76" y="76" width="16" height="16" rx="2" fill="#0068ff"/>
+    <rect x="268" y="76" width="16" height="16" rx="2" fill="#0068ff"/>
+    <rect x="76" y="268" width="16" height="16" rx="2" fill="#0068ff"/>
+    <g fill="#21324a">
+      <rect x="136" y="52" width="12" height="12"/><rect x="168" y="52" width="12" height="12"/><rect x="200" y="52" width="12" height="12"/><rect x="152" y="68" width="12" height="12"/>
+      <rect x="184" y="84" width="12" height="12"/><rect x="136" y="100" width="12" height="12"/><rect x="168" y="116" width="12" height="12"/><rect x="200" y="100" width="12" height="12"/>
+      <rect x="52" y="136" width="12" height="12"/><rect x="84" y="136" width="12" height="12"/><rect x="116" y="136" width="12" height="12"/><rect x="148" y="136" width="12" height="12"/><rect x="180" y="136" width="12" height="12"/><rect x="212" y="136" width="12" height="12"/><rect x="244" y="136" width="12" height="12"/><rect x="276" y="136" width="12" height="12"/><rect x="300" y="136" width="12" height="12"/>
+      <rect x="68" y="168" width="12" height="12"/><rect x="100" y="152" width="12" height="12"/><rect x="132" y="168" width="12" height="12"/><rect x="164" y="152" width="12" height="12"/><rect x="196" y="168" width="12" height="12"/><rect x="228" y="152" width="12" height="12"/><rect x="260" y="168" width="12" height="12"/><rect x="292" y="152" width="12" height="12"/>
+      <rect x="136" y="200" width="12" height="12"/><rect x="168" y="184" width="12" height="12"/><rect x="200" y="200" width="12" height="12"/><rect x="232" y="184" width="12" height="12"/><rect x="264" y="200" width="12" height="12"/><rect x="296" y="184" width="12" height="12"/>
+      <rect x="136" y="248" width="12" height="12"/><rect x="152" y="232" width="12" height="12"/><rect x="168" y="264" width="12" height="12"/><rect x="184" y="232" width="12" height="12"/><rect x="200" y="264" width="12" height="12"/><rect x="216" y="232" width="12" height="12"/><rect x="232" y="280" width="12" height="12"/><rect x="248" y="248" width="12" height="12"/><rect x="264" y="280" width="12" height="12"/><rect x="280" y="232" width="12" height="12"/><rect x="296" y="264" width="12" height="12"/>
+      <rect x="136" y="296" width="12" height="12"/><rect x="168" y="296" width="12" height="12"/><rect x="200" y="280" width="12" height="12"/><rect x="232" y="296" width="12" height="12"/><rect x="264" y="296" width="12" height="12"/><rect x="296" y="280" width="12" height="12"/>
+    </g>
+  </g>
+  <circle cx="180" cy="180" r="28" fill="#fff" stroke="#d3e3ff"/>
+  <circle cx="180" cy="180" r="20" fill="#0068ff"/>
+  <text x="180" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">ZP</text>
+  <text x="180" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0068ff">ZaloPay</text>
+  <text x="180" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5f7694">QR mẫu demo — thay bằng ảnh QR thật</text>
+</svg>
